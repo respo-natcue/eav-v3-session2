@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI News Pulse",
+  "version": "1.0.0",
+  "description": "Get the top 5 AI news from Hacker News with Gemini-powered summaries and key points — beautifully presented.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://hacker-news.firebaseio.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "AI News Pulse — Top AI News"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

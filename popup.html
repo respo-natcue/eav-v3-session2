@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI News Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- ========== HEADER ========== -->
+  <header id="app-header">
+    <div class="header-left">
+      <div class="logo-container">
+        <div class="logo-pulse"></div>
+        <span class="logo-icon">🧠</span>
+      </div>
+      <div class="header-text">
+        <h1>AI News Pulse</h1>
+        <p class="subtitle">Top AI stories from Hacker News</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="last-updated" class="last-updated"></span>
+      <select id="theme-selector" class="theme-selector" title="Select Theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="solarized">Solarized</option>
+      </select>
+      <button id="settings-btn" class="settings-btn" title="API Key Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button id="refresh-btn" class="refresh-btn" title="Refresh stories">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M13.65 2.35A8 8 0 1 0 16 8h-2a6 6 0 1 1-1.76-4.24L10 6h6V0l-2.35 2.35z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== API KEY SETUP SCREEN ========== -->
+  <div id="setup-screen" class="setup-screen hidden">
+    <div class="setup-content">
+      <div class="setup-icon">🔐</div>
+      <h2>Configure Your API Key</h2>
+      <p class="setup-desc">Enter your <strong>Google Gemini API key</strong> to enable AI-powered summaries. Your key is encrypted and stored locally — never sent anywhere except Google's API.</p>
+      <div class="setup-input-group">
+        <div class="input-wrapper">
+          <input type="password" id="api-key-input" class="api-key-input" placeholder="Paste your Gemini API key here..." autocomplete="off" spellcheck="false">
+          <button id="toggle-visibility" class="toggle-visibility" title="Show/Hide key">
+            <svg id="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <button id="save-key-btn" class="btn-primary save-key-btn">🔒 Save & Start</button>
+        <button id="cancel-setup-btn" class="btn-cancel hidden">✕ Cancel</button>
+      </div>
+      <p id="setup-error" class="setup-error hidden"></p>
+      <div class="setup-help">
+        <p>📌 Get your free API key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a></p>
+        <p>🛡️ Your key is encrypted before storage and never leaves your device.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== STATUS BAR ========== -->
+  <div id="status-bar" class="status-bar hidden">
+    <div class="status-indicator">
+      <span class="sparkle">✨</span>
+      <span id="status-text">Fetching AI news...</span>
+    </div>
+    <div class="progress-bar">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- ========== NEWS CONTAINER ========== -->
+  <main id="news-container" class="news-container">
+    <!-- Cards will be injected here by popup.js -->
+  </main>
+
+  <!-- ========== EMPTY STATE ========== -->
+  <div id="empty-state" class="empty-state hidden">
+    <div class="empty-icon">🤷‍♂️</div>
+    <h2>No AI News Right Now</h2>
+    <p>Hacker News doesn't have any AI stories trending at the moment. Check back soon!</p>
+    <button id="empty-refresh-btn" class="btn-primary">Try Again</button>
+  </div>
+
+  <!-- ========== ERROR STATE ========== -->
+  <div id="error-state" class="error-state hidden">
+    <div class="error-icon">⚠️</div>
+    <h2>Oops, Something Went Wrong</h2>
+    <p id="error-message">Failed to fetch news. Please check your connection.</p>
+    <button id="error-refresh-btn" class="btn-primary">Retry</button>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="app-footer">
+    <span>Powered by <strong>Hacker News</strong> × <strong>Gemini AI</strong></span>
+    <span class="footer-dot">•</span>
+    <span class="version">v1.0</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
